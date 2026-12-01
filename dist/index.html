@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark light">
 <title>TYPHON — komunikator desktopowy</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%228%22%20fill%3D%22%23c8c5df%22%2F%3E%3Cg%20transform%3D%22translate%284%206.65%29%20scale%280.1333%29%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20fill%3D%22%235b4cda%22%20d%3D%22M%200%2C11%20L%2029%2C79%20L%2014%2C157%20L%2073%2C169%20L%20116%2C159%20L%20147%2C136%20L%20186%2C144%20L%20172%2C117%20L%20209%2C111%20L%20147%2C61%20L%20101%2C56%20L%2080%2C0%20L%2060%2C50%20Z%20M%20110%2C76%20L%20136%2C81%20L%20121%2C96%20Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PTHzAOsvPTzlJL3CKzn7Gd9V6FgX89CiTYSLdGZ/z/o='; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; connect-src https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com http://127.0.0.1:8787; media-src blob: data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PVPiDrz9McaD2Ou1I4UbR4Xd4FtmJmQupBacOMr4RhI='; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; connect-src https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com http://127.0.0.1:8787; media-src blob: data:; object-src 'none'; form-action 'none'; base-uri 'none'">
 <style>/* Inter font license
 Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
@@ -3246,6 +3246,7 @@ function downloadBlob(blob,name){ const url=URL.createObjectURL(blob),a=document
     const visible=db.chats.filter(c=>c.type!=='self')
       .filter(c=>!folder||c.type==='direct'&&folder.paths.includes(c.path))
       .filter(c=>(f!=='group'||c.type==='group')&&(f!=='unread'||c.unread))
+      .filter(c=>!isChatHidden(c))
       .filter(c=>!q.trim()||[chatFace(c).name,chatFace(c).handle,lastMessage(c)?.body,draft(c.path)].some(t=>contains(t,q)))
       .sort((a,b)=>Number(b.pinned)-Number(a.pinned)||(lastMessage(b)?.at||b.created)-(lastMessage(a)?.at||a.created));
     if(!visible.length)return `<p class="side-empty" role="status">${q.trim()?'Nie znaleziono rozmów.':f==='unread'?'Wszystkie rozmowy są przeczytane.':f==='group'?'Nie masz jeszcze żadnej grupy.':'Nie masz jeszcze żadnych rozmów.'}</p>`;
@@ -3388,9 +3389,10 @@ function downloadBlob(blob,name){ const url=URL.createObjectURL(blob),a=document
   function composer(thread,blocked=false){
     const placeholder=thread.channel?`Napisz na #${thread.channel.name}…`:'Napisz wiadomość…';
     const disabled=blocked?' disabled':'';
+    const blockAttr=blocked?' disabled aria-disabled="true" tabindex="-1"':'';
     return `${blocked?`<div class="list-frame" style="margin:8px 16px;color:var(--danger)">Zablokowano tę osobę. Odblokuj ją w Ustawieniach → Prywatność, aby pisać.</div>`:''}<p id="thread-typing" class="typing-label" aria-live="polite" hidden></p><form class="composer" id="composer" autocomplete="off"><div id="pending-reply"></div><div id="pending-attachment"></div><div class="compose-row">
-       <div class="compose-field">${iconBtn('emoji-menu','Dodaj emoji','smile','aria-expanded="false" aria-controls="pop-root"','','top')}<textarea id="message-input" rows="1" maxlength="6000" placeholder="${esc(placeholder)}" aria-label="Treść wiadomości"${disabled}>${esc(draft(thread.path))}</textarea></div>
-       ${iconBtn('attach-menu','Dodaj załącznik lub ankietę','plus','aria-expanded="false" aria-controls="pop-root"','','top')}
+       <div class="compose-field">${iconBtn('emoji-menu','Dodaj emoji','smile',`aria-expanded="false" aria-controls="pop-root"${blockAttr}`,'','top')}<textarea id="message-input" rows="1" maxlength="6000" placeholder="${esc(placeholder)}" aria-label="Treść wiadomości"${disabled}>${esc(draft(thread.path))}</textarea></div>
+       ${iconBtn('attach-menu','Dodaj załącznik lub ankietę','plus',`aria-expanded="false" aria-controls="pop-root"${blockAttr}`,'','top')}
        <button type="submit" class="icon-btn send tip" data-tip="Wyślij wiadomość" data-tip-pos="edge" aria-label="Wyślij wiadomość" id="send"${disabled}>${svg('send')}</button></div></form>`;
   }
   function threadView(thread){
@@ -3592,8 +3594,10 @@ const badgeIcons={og:'typhon',friend:'user',ceo:'crown',technik:'gear',supporter
   }
   function releaseSettings(){
     const u=db.systemUpdate,a=db.userAnnouncement;
+    const targetDate=Number(u?.targetDate);
+    const validDate=Number.isFinite(targetDate)&&targetDate>0;
     return settingGroup((releaseURL()?settingAction('Pobieranie TYPHON',releaseVersion(),'download-release','Pobierz','download'):`<div class="setting">${settingText('Wersja TYPHON',releaseVersion())}</div>`)+
-      (u?`<div class="setting">${settingText('Ogłoszenie · '+u.version,u.text)}${u.targetDate?`<time class="small" datetime="${new Date(u.targetDate).toISOString()}">${esc(fullDate.format(u.targetDate))} · ${esc(hour.format(u.targetDate))}</time>`:''}</div>`:'')+(a?`<div class="setting">${settingText('Komunikat · '+a.title,a.text)}</div>`:''),'Informacje');
+      (u?`<div class="setting">${settingText('Ogłoszenie · '+u.version,u.text)}${validDate?`<time class="small" datetime="${new Date(targetDate).toISOString()}">${esc(fullDate.format(targetDate))} · ${esc(hour.format(targetDate))}</time>`:''}</div>`:'')+(a?`<div class="setting">${settingText('Komunikat · '+a.title,a.text)}</div>`:''),'Informacje');
   }
   let credentialPending=null,credentialBusy=false;
   function accountSecurityHTML(){
@@ -3883,7 +3887,8 @@ const badgeIcons={og:'typhon',friend:'user',ceo:'crown',technik:'gear',supporter
     ui.modal = null;
     if (modal.open) modal.close();
     modal.innerHTML = '';
-    if (previous?.returnFocus?.isConnected) previous.returnFocus.focus({preventScroll:true});
+    const target = previous?.returnFocus?.isConnected ? previous.returnFocus : document.querySelector('#workspace .icon-btn, #workspace button, #workspace [tabindex="0"]');
+    if (target?.focus) target.focus({preventScroll:true});
   }
   function dialogError(message) {
     const el = $('#dialog-error');
@@ -4775,6 +4780,13 @@ function restoreSettings(before){
   if(!db.profile||!before)return;
   saveLocal(localSettingsKey(db.profile.uid),JSON.stringify(before));
 }
+function persistSettings(patch){
+  if(!db.profile)return;
+  db.settings={...db.settings,...patch};
+  cacheSettings(patch);
+  applyTheme();
+  operate('settings',{settings:patch}).then(()=>refresh()).catch(()=>{});
+}
 function localNotices(uid,legacy){
   const stored=localJSON(localNoticeKey(uid),null),clean={...localNoticeDefaults};
   for(const k of Object.keys(clean)){const v=(stored||legacy)?.[k];if(typeof v==='boolean')clean[k]=v;}
@@ -4791,6 +4803,11 @@ function readDevice(key){return readLocal(deviceName(key),'');}
 function writeDevice(key,value){saveLocal(deviceName(key),value||null);}
 
 const folderKey=()=>`reef.dm-folders.${db.profile?.uid||''}`;
+const hiddenChatsKey=()=>`reef.hiddenChats.${db.profile?.uid||''}`;
+function hiddenChats(){const r=localJSON(hiddenChatsKey(),{});return r&&typeof r==='object'?r:{};}
+function isChatHidden(chat){const at=hiddenChats()[chat.id];if(!Number.isFinite(at))return false;const last=lastMessage(chat)?.at||chat.created||0;return last<=at;}
+function hideChat(chat){if(!chat)return;const map=hiddenChats();map[chat.id]=Date.now();saveLocal(hiddenChatsKey(),JSON.stringify(map));}
+function unhideChat(chatId){const map=hiddenChats();if(!Object.hasOwn(map,chatId))return;delete map[chatId];saveLocal(hiddenChatsKey(),JSON.stringify(map));}
 function folderState(){const r=localJSON(folderKey(),[]);return Array.isArray(r)?r.filter(f=>typeof f?.id==='string'&&typeof f.name==='string'&&Array.isArray(f.paths)).slice(0,24):[];}
 function folderCurrent(id=ui.chatFilter){return typeof id==='string'&&id.startsWith('folder:')?folderState().find(f=>f.id===id.slice(7)):null;}
 function folderTools(){
@@ -4860,10 +4877,11 @@ async function previousPage(){
   const logEl=document.getElementById("chat-log");const anchorBefore=logEl?logEl.querySelector('[data-message="'+CSS.escape(before)+'"]'):null;const offset=anchorBefore?anchorBefore.getBoundingClientRect().top:null;
  const g=generation;prev.loading=true;olderPages.set(t.path,prev);
  try{const r=await api('history?'+new URLSearchParams({path:t.path,before}));if(g!==generation||activePath()!==t.path)return;
-  const existing=new Set(prev.rows.map(m=>m.id));for(const m of r.messages){if(!existing.has(m.id))prev.rows.push(wire(m,db.profile.uid));}
-  prev.done=r.messages.length<299;await refresh();if(g!==generation||activePath()!==t.path)return;refreshThread();
+  const existing=new Set(prev.rows.map(m=>m.id));for(const m of (Array.isArray(r?.messages)?r.messages:[])){if(!existing.has(m.id))prev.rows.push(wire(m,db.profile.uid));}
+  prev.done=(Array.isArray(r?.messages)?r.messages.length:0)<299;
+  try{await refresh();if(g!==generation||activePath()!==t.path)return;refreshThread();}catch(e){console.warn(e);}
   const logEl2=document.getElementById("chat-log");const anchorEl=logEl2?.querySelector("[data-message=\""+CSS.escape(before)+"\"]");if(logEl2?.isConnected&&anchorEl&&offset!==null)logEl2.scrollTop+=anchorEl.getBoundingClientRect().top-offset;
-  if(!r.messages.length)toast('To najstarsza dostępna wiadomość.');
+  if(!Array.isArray(r?.messages)||!r.messages.length)toast('To najstarsza dostępna wiadomość.');
  }catch(e){if(g===generation)toast(e.message,true);}finally{prev.loading=false;}
 }
 function resetAddons(){olderPages.clear();emojiPanel=null;queuedFeedback.clear();iceCache=null;}
@@ -5093,6 +5111,7 @@ function navigate(view){
 }
 function selectChat(cid,focus=false,fromOther=false){
   const c=chatFor(cid); if(!c)return;
+  unhideChat(cid);
   if(ui.setting==='audio')stopMicTest();
   noteNavDeparture();if(ui.view!=='chats'||fromOther){ui.chatQuery='';ui.chatFilter='all';}
   if(!Object.hasOwn(filters,ui.chatFilter))ui.chatFilter='all';
@@ -5190,7 +5209,7 @@ function updateMatches(jump=true){
   const search=ui.threadSearch,log=$('#chat-log'),count=$('#match-count');if(!search||!log||search.key!==log.dataset.thread||!count)return;
   const hits=findMatches(search.query),matches=new Set(hits);search.index=hits.length?(search.index%hits.length+hits.length)%hits.length:0;let target;
   $$('.message',log).forEach(el=>{const m=matches.has(el.dataset.message),cur=m&&el.dataset.message===hits[search.index];el.classList.toggle('is-match',m);el.classList.toggle('is-current',cur);if(cur)target=el;});
-  count.textContent=search.query.trim()?hits.length?`${search.index+1} z ${hits.length}`:'Brak wyników':'';
+  count.textContent=search.query.trim()?(hits.length?`${search.index+1} z ${hits.length} · wczytane`:'Brak we wczytanych'):'';
   $$('[data-act="prev-match"],[data-act="next-match"]',workspace).forEach(b=>b.disabled=hits.length<2);
   if(target&&jump)log.scrollTop+=target.getBoundingClientRect().top-log.getBoundingClientRect().top-Math.max(8,(log.clientHeight-target.offsetHeight)/2);
 }
@@ -5320,8 +5339,8 @@ const actions={
   },
   'thread-action':async el=>{
     const c=currentThread()?.chat;if(!c)return;const op=el.dataset.id;closePop();
-    if(['close','unread'].includes(op)){noteNavDeparture();ui.chat=null;db.last.chat=null;saveNav();renderScreen(true);}
-    if(op==='unread'){readProgress.delete(c.path);delete ui.unreadMarkers[c.path];return change('chat.pref',{path:c.path,key:'manual_unread',value:true});}
+    if(op==='close'){hideChat(c);noteNavDeparture();ui.chat=null;db.last.chat=null;saveNav();renderScreen(true);return;}
+    if(op==='unread'){noteNavDeparture();ui.chat=null;db.last.chat=null;saveNav();renderScreen(true);readProgress.delete(c.path);delete ui.unreadMarkers[c.path];return change('chat.pref',{path:c.path,key:'manual_unread',value:true});}
     if(op==='pin')return change('chat.pref',{path:c.path,key:'pinned',value:!c.pinned});
   },
   'chat-info':()=>openModal({type:'chat-info',id:ui.chat}),'manage-group':el=>openModal({type:'chat-info',id:el.dataset.id}),
@@ -5359,7 +5378,12 @@ const actions={
   'delete-message':el=>{const m=currentMessage(el.dataset.id);if(m?.from==='me')runConfirm('Usunąć wiadomość?','Wiadomość zniknie u wszystkich uczestników.','Usuń','delete',{path:activePath(),id:m.id});},
   'create-poll':()=>{const path=activePath();if(path)openModal({type:'poll',path});},
   'poll-answer':el=>{const box=$('#poll-answers'),n=box.children.length+1;if(n<=8){box.insertAdjacentHTML('beforeend',inputHTML('option',`Odpowiedź ${n}`,'','maxlength="90"'));box.lastElementChild.querySelector('input').focus();}el.disabled=n>=8;},
-  vote:el=>change('poll.vote',{path:activePath(),id:el.dataset.id,choice:Number(el.dataset.choice)}),
+  vote:el=>{
+    const card=el.closest('.poll-card');
+    const single=card?.querySelector('.poll-meta')?.textContent?.includes('Jedna odpowiedź');
+    if(single&&card){card.querySelectorAll('.poll-choice[aria-pressed="true"]').forEach(b=>{if(b!==el)b.setAttribute('aria-pressed','false');});}
+    return change('poll.vote',{path:activePath(),id:el.dataset.id,choice:Number(el.dataset.choice)});
+  },
   'insert-mention':el=>{const i=$('#message-input');if(!i)return;const m=i.value.slice(0,i.selectionStart).match(/@[\w.-]+$/);if(m){i.setRangeText(`@${el.dataset.id} `,i.selectionStart-m[0].length,i.selectionStart,'end');i.focus();writeDraft(i);}},
   'friend-tab':el=>{ui.friendTab=el.dataset.id;ui.friendQuery='';renderScreen(true);sidebar.querySelector(`[data-act=friend-tab][data-id="${CSS.escape(ui.friendTab)}"]`)?.focus();},
   'add-friend':()=>openModal({type:'directory',query:'',results:[]}),
@@ -5460,7 +5484,6 @@ async function submitModal(form, act, data, done){
 function submit(event){
   event.preventDefault();const form=event.target;
   if(form.id==='auth-form')return loginSubmit(form);
-  if(form.id==='recovery-confirm')return confirmRecovery();
   if(form.id==='account-security-form')return beginAccountCredentialChange(form,false);
   if(form.id==='account-recovery-form')return beginAccountCredentialChange(form,true);
   if(form.id==='composer')return send();
@@ -5517,7 +5540,9 @@ document.addEventListener('contextmenu',event=>{
   const sh=at.closest?.('[data-act=open-server]');if(sh){event.preventDefault();actions['server-menu'](sh);return;}
   const ch=at.closest?.('[data-act=open-channel]');if(ch){event.preventDefault();actions['channel-actions-menu'](ch);return;}
   const p=at.closest?.('[data-person]');if(p&&p.dataset.person!=='me'){
-    const member=ui.modal?.type==='server-info'&&modal.contains(p);event.preventDefault();actions[member?'member-menu':'friend-menu'](p.querySelector(member?'[data-act=member-menu]':'[data-act=friend-menu]')||p);
+    const member=ui.modal?.type==='server-info'&&modal.contains(p);
+    const target=p.querySelector(member?'[data-act=member-menu]':'[data-act=friend-menu]');
+    if(target){event.preventDefault();actions[member?'member-menu':'friend-menu'](target);}
   }
 });
 document.addEventListener('pointerdown',event=>{
@@ -5526,6 +5551,7 @@ document.addEventListener('pointerdown',event=>{
   if(db.profile){activity();if(db.settings.chatSoundEnabled){try{audioContext||=new AudioContext(); audioContext.resume().catch(()=>{});}catch{}}}
 });
 document.addEventListener('scroll',e=>{if(ui.pop&&e.target instanceof Element&&e.target.contains(ui.pop.anchor))positionPop();if(e.target.id==='chat-log')queueRead();},true);
+navigator.mediaDevices?.addEventListener?.('devicechange',()=>{if(ui.view==='settings'&&ui.setting==='audio'&&typeof RTC?.fillDevices==='function')RTC.fillDevices();});
 modal.addEventListener('cancel',e=>{e.preventDefault();closeModal();});
 let backdrop=false;
 modal.addEventListener('pointerdown',e=>{backdrop=e.target===modal;});
@@ -5567,7 +5593,7 @@ document.addEventListener('change',async e=>{
     if(i.checked&&!d.selected.includes(id)){if(d.selected.length>=30){i.checked=false;return;}d.selected.push(id);}
     else if(!i.checked)d.selected=d.selected.filter(n=>n!==id);updatePicker(false);hydrateMedia(modal);return;
   }
-  if(i.dataset.badgeVisible){const id=i.dataset.badgeVisible,map={...db.settings.hiddenBadges};if(i.checked)delete map[id];else map[id]=true;if(!await change('settings',{settings:{hiddenBadges:map}})&&i.isConnected)i.checked=!db.settings.hiddenBadges[id];return;}
+  if(i.dataset.badgeVisible){const id=i.dataset.badgeVisible,map={...db.settings.hiddenBadges};if(i.checked)delete map[id];else map[id]=true;persistSettings({hiddenBadges:map});return;}
   if(i.dataset.serverMuted){const id=i.dataset.serverMuted;const r=await change('mute',{kind:'server',id,hours:i.checked?0:null});if(!r&&i.isConnected)i.checked=!i.checked;return;}
   if(i.dataset.serverMode){const id=i.dataset.serverMode;const r=await change('server.mode',{sid:id,mode:i.value});if(!r&&i.isConnected){i.value=db.settings.serverModes[id]||'all';syncPickerLabel(i);}return;}
   const k=i.dataset.setting;
@@ -5575,33 +5601,25 @@ document.addEventListener('change',async e=>{
     const original=db.settings[k];let value=i.type==='checkbox'?i.checked:['awayMinutes','defaultCallGain'].includes(k)?Number(i.value):i.value;
     if(k==='audioProfile'){
       const profiles={speech:{echoCancellation:true,noiseSuppression:true},quiet:{echoCancellation:true,noiseSuppression:false},custom:{}};
-      const patch={audioProfile:value,...(profiles[value]||{})},before=cacheSettings(patch);
-      const result=await change('settings',{settings:patch});
-      if(!result){restoreSettings(before);if(i.isConnected){i.value=original;syncPickerLabel(i);}}return;
+      persistSettings({audioProfile:value,...(profiles[value]||{})});return;
     }
     if(['echoCancellation','noiseSuppression'].includes(k)){
-      const patch={[k]:value,audioProfile:'custom'},before=cacheSettings(patch);
-      const result=await change('settings',{settings:patch});
-      if(!result){restoreSettings(before);if(i.isConnected)i.checked=original;}return;
+      persistSettings({[k]:value,audioProfile:'custom'});return;
     }
     if(k==='notifSysEnabled'&&value){
-      if(!await requestNotificationGrant()){i.checked=original;const label=$('#notification-permission');if(label)label.textContent=notificationPermissionText();toast('Przeglądarka nie zezwoliła na powiadomienia systemowe.',true);return;}
+      requestNotificationGrant();
     }
-    if(Object.hasOwn(localNoticeDefaults,k)){setLocalNotices(db.profile.uid,{[k]:value});db.settings={...db.settings,[k]:value};if(k==='notifSysEnabled'&&$('#notification-permission'))$('#notification-permission').textContent=notificationPermissionText();return;}
+    if(Object.hasOwn(localNoticeDefaults,k))setLocalNotices(db.profile.uid,{[k]:value});
     const hiddenStatusKey='reef.private.presence.'+db.profile.uid;
     if(k==='lastSeenEnabled'&&value===false)saveLocal(hiddenStatusKey,db.profile.status||'online');
     const rememberedStatus=k==='lastSeenEnabled'&&value===true?readLocal(hiddenStatusKey,'online'):null;
-    const before=cacheSettings({[k]:value});
-    const result=await change('settings',{settings:{[k]:value}});
-    if(!result)restoreSettings(before);
-    if(result&&k==='saveDrafts')updateDraftPersistence(value);
-    if(result&&k==='lastSeenEnabled'&&value===true){
+    persistSettings({[k]:value});
+    if(k==='saveDrafts')updateDraftPersistence(value);
+    if(k==='lastSeenEnabled'&&value===true){
       const status=['online','away','dnd','offline'].includes(rememberedStatus)?rememberedStatus:'online';
       const restored=await change('profile',{status});
       if(restored)saveLocal(hiddenStatusKey,null);
     }
-    if(!result&&k==='lastSeenEnabled'&&value===false)saveLocal(hiddenStatusKey,null);
-    if(!result&&i.isConnected){if(i.type==='checkbox')i.checked=original;else{i.value=String(original);syncPickerLabel(i);}}
   }
 });
 document.addEventListener('keydown',event=>{

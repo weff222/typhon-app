@@ -14,7 +14,9 @@ jobs:
       matrix:
         include:
           - platform: windows-latest
+            bundles: nsis
           - platform: ubuntu-22.04
+            bundles: appimage
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +28,7 @@ jobs:
         if: matrix.platform == 'ubuntu-22.04'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf zip
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
 
       - name: install tauri cli
         run: cargo install tauri-cli --version "^2" --locked
@@ -39,33 +41,21 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tauriScript: cargo tauri
+          args: --bundles ${{ matrix.bundles }}
           tagName: ${{ github.ref_name }}
           releaseName: 'TYPHON ${{ github.ref_name }}'
-          releaseBody: 'TYPHON Desktop (${{ github.ref_name }}). Pobierz Windows.zip (setup.exe + README) lub Linux.zip (AppImage/deb + README).'
+          releaseBody: 'TYPHON Desktop (${{ github.ref_name }}). Główne pliki: Windows setup.exe + TYPHON.exe; Linux: 1x AppImage. Bez Windows.zip/Linux.zip, MSI i deb.'
           releaseDraft: false
           prerelease: false
           includeUpdaterJson: true
 
-      - name: package & upload Windows.zip
+      - name: upload standalone Windows exe
         if: matrix.platform == 'windows-latest'
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          New-Item -ItemType Directory -Force -Path dist-pkg | Out-Null
-          Copy-Item README.md dist-pkg/
-          Get-ChildItem -Path src-tauri/target/release/bundle/nsis -Filter "*-setup.exe" -ErrorAction SilentlyContinue | Copy-Item -Destination dist-pkg/
-          Get-ChildItem -Path src-tauri/target/release/bundle/msi -Filter "*.msi" -ErrorAction SilentlyContinue | Copy-Item -Destination dist-pkg/
-          Compress-Archive -Path dist-pkg/* -DestinationPath Windows.zip -Force
-          gh release upload "${{ github.ref_name }}" Windows.zip --clobber
-
-      - name: package & upload Linux.zip
-        if: matrix.platform == 'ubuntu-22.04'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          mkdir -p dist-pkg
-          cp README.md dist-pkg/
-          find src-tauri/target/release/bundle -type f \( -name "*.AppImage" -o -name "*.deb" \) -exec cp {} dist-pkg/ \;
-          (cd dist-pkg && zip -r ../Linux.zip .)
-          gh release upload "${{ github.ref_name }}" Linux.zip --clobber
+          $exe = Get-ChildItem -Path src-tauri/target/release -Filter "typhon.exe" -File -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw "Standalone Windows exe not found: src-tauri/target/release/typhon.exe" }
+          Copy-Item $exe.FullName -Destination TYPHON.exe -Force
+          gh release upload "${{ github.ref_name }}" TYPHON.exe --clobber
