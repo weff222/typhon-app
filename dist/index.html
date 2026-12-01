@@ -3681,7 +3681,7 @@ const badgeIcons={og:'typhon',friend:'user',ceo:'crown',technik:'gear',supporter
         let text='Pobierz i zainstaluj najnowszą wersję aplikacji TYPHON', action='check-update', label='Sprawdź aktualizacje', icon='search', extra='';
         if(us.status==='checking'){text='Szukanie aktualizacji…';icon='search';extra='<span class="update-spinner" aria-hidden="true"></span>';}
         else if(us.status==='none')text='Na razie nie ma dostępnej żadnej nowej wersji oprogramowania.';
-        else if(us.status==='available'){text=`Jest dostępna nowa wersja oprogramowania: <strong>v${esc(us.version||'')}</strong>`;action='start-update';label='Pobierz';icon='download';}
+        else if(us.status==='available'){text='Jest dostępna nowa wersja oprogramowania:';extra=` <strong>v${esc(us.version||'')}</strong>`;action='start-update';label='Pobierz';icon='download';}
         else if(us.status==='downloading'||us.status==='installing'){
           text=us.status==='installing'?'Instalowanie aktualizacji…':'Pobieranie aktualizacji…';
           extra=`<div class="update-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><div class="update-progress-fill" style="width:${pct}%"></div></div><span class="small">${Math.round(pct)}% (${esc(us.detail||'')})</span>`;
