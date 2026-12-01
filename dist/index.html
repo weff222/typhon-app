@@ -129,10 +129,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --field: #2a293b; --hover: #302f44; --selected: #37344f; --raised: #262536;
   --line: #302e44; --line-strong: #3d3a57;
   --text: #f1f0fa; --soft: #d5d2e8; --muted: #a7a3bf; --quiet: #9793b0;
-  --accent: #5b4cda; --accent-hover: #6a5ae8; --accent-ink: #c9c4f7;
-  --accent-bg: #2b2750; --accent-line: #443e7a;
-  --blue-solid: #5b4cda; --blue-hover: #6a5ae8; --on-blue: #fff;
-  --incoming: #2d2b3f; --outgoing: #5b4cda; --on-outgoing: #fff; --meta-out: #e9e5ff;
+  --accent: #6d64c9; --accent-hover: #8178df; --accent-ink: #cbc5f7;
+  --accent-bg: #292642; --accent-line: #494274;
+  --blue-solid: #6d64c9; --blue-hover: #8178df; --on-blue: #fff;
+  --incoming: #2d2b3f; --outgoing: #5c53a9; --on-outgoing: #fff; --meta-out: #e9e5ff;
   --ok: #78ca9f; --danger: #f29b9d; --warn: #e9bc82;
   --thumb: #4a4763; --shadow: 0 8px 26px #0b0a1450;
 }
@@ -163,7 +163,7 @@ svg { display: block; flex: none; }
 h1, h2, h3, p { margin: 0; }
 ::placeholder { color: var(--quiet); opacity: 1; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-::selection { background: #6a5ae8; color: white; }
+::selection { background: var(--accent); color: white; }
 .scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--thumb) transparent; min-height: 0; overscroll-behavior: contain; }
 .ellipsis { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); border: 0; }
@@ -481,7 +481,7 @@ button.record:focus-visible { outline-offset: -2px; }
 .setting input[type='checkbox'] { width: 44px; height: 24px; background: #23262f; border: 1px solid #484f60; border-radius: 999px; transition: background .2s cubic-bezier(0.4,0,0.2,1), border-color .2s cubic-bezier(0.4,0,0.2,1), box-shadow .2s; }
 .setting input[type='checkbox']:hover { border-color: #636b80; background: #2a2e38; }
 .setting input[type='checkbox']::before { content: ''; position: absolute; width: 18px; height: 18px; top: 2px; left: 2px; border-radius: 50%; background: #94a3b8; box-shadow: 0 1px 3px rgba(0,0,0,0.4); transition: transform .2s cubic-bezier(0.4,0,0.2,1), background .2s ease; }
-.setting input[type='checkbox']:checked { background: #2563eb; border-color: #3b82f6; box-shadow: 0 0 12px rgba(37,99,235,0.35); }
+.setting input[type='checkbox']:checked { background: var(--accent); border-color: var(--accent-hover); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent); }
 .setting input[type='checkbox']:checked::before { transform: translateX(20px); background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
 .setting input[type='checkbox']:focus-visible { outline: 2px solid #60a5fa; outline-offset: 3px; }
 select { background: var(--field); padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 6px; min-width: 115px; }
@@ -714,7 +714,7 @@ html[data-theme='dark'].reef-high-contrast{--line:#747780;--line-strong:#a0a3ad;
 html.reef-high-contrast button,html.reef-high-contrast input,html.reef-high-contrast textarea,html.reef-high-contrast select{border-color:currentColor}
 html.reef-visible-focus :focus-visible{outline:2px solid var(--accent,#7c8cff)!important;outline-offset:3px!important}
 :root[data-accent='blue']{--accent:#4276f2;--accent-hover:#5383fa;--accent-ink:#aec2ff;--accent-bg:#2b354d;--accent-line:#3a4c71}
-:root[data-accent='violet']{--accent:#5b4cda;--accent-hover:#6a5ae8;--accent-ink:#c9c4f7;--accent-bg:#2b2750;--accent-line:#443e7a}
+:root[data-accent='violet']{--accent:#6d64c9;--accent-hover:#8178df;--accent-ink:#cbc5f7;--accent-bg:#292642;--accent-line:#494274}
 :root[data-accent='teal']{--accent:#299d9a;--accent-hover:#36b2ac;--accent-ink:#a9e8e2;--accent-bg:#243f40;--accent-line:#3d6d69}
 :root[data-accent='orange']{--accent:#d9893b;--accent-hover:#ec9c4b;--accent-ink:#ffd1a3;--accent-bg:#4a3729;--accent-line:#805b3b}
 :root[data-accent='rose']{--accent:#d56b91;--accent-hover:#e27fa3;--accent-ink:#f7b8cd;--accent-bg:#4a2e3a;--accent-line:#815067}
@@ -725,6 +725,17 @@ html.reef-visible-focus :focus-visible{outline:2px solid var(--accent,#7c8cff)!i
 :root[data-theme='light'][data-accent='rose']{--accent-ink:#a13d64;--accent-bg:#fbe5ed;--accent-line:#e8b7c9}
 .reef-audio-meter{height:7px;margin:0 14px 14px;background:var(--field);border-radius:99px;overflow:hidden}
 .reef-audio-meter span{display:block;width:0;height:100%;background:var(--accent);border-radius:inherit;transition:width 70ms linear}
+.update-spinner{display:inline-block;width:12px;height:12px;border:2px solid var(--line-strong);border-top-color:var(--accent-ink);border-radius:50%;animation:spin .75s linear infinite;vertical-align:-2px}
+.update-progress{height:8px;background:var(--field);border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.update-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-ink));background-size:200% 100%;animation:update-shimmer 1.8s linear infinite;border-radius:inherit}
+.update-action{justify-content:flex-end}
+@keyframes update-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+html[data-scale='compact'] #app{zoom:.9}
+html[data-scale='large'] #app{zoom:1.12}
+html.reef-readable-text #app{zoom:1.08}
+html[data-scale='large'].reef-readable-text #app{zoom:1.21}
+html[data-scale='compact'].reef-readable-text #app{zoom:.98}
+html.reef-high-contrast .settings-pane .list-frame{border-color:var(--line-strong)}
 </style>
 <style>
 /* Reef clarity pass: clearer settings, friend actions and custom pickers. */
@@ -892,6 +903,16 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible,textarea:focus
 <section id="call-dock" class="call-dock" aria-label="Połączenie głosowe" hidden></section>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <input type="file" id="upload" hidden>
+<div id="crop-overlay" hidden style="position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.78);display:grid;place-items:center">
+  <div style="background:#1b1c21;padding:16px;border-radius:12px;width:min(420px,92vw)">
+    <canvas id="crop-canvas" width="320" height="320" style="display:block;margin:0 auto;touch-action:none;cursor:grab;max-width:100%;height:auto;border-radius:8px"></canvas>
+    <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1" style="width:100%;margin:12px 0">
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button type="button" id="crop-cancel" class="btn">Anuluj</button>
+      <button type="button" id="crop-apply" class="btn primary">Zastosuj</button>
+    </div>
+  </div>
+</div>
 <noscript><p>Włącz JavaScript, aby uruchomić TYPHON.</p></noscript>
 <script>var ReefFirebase=(()=>{var Zi=Object.defineProperty;var zd=Object.getOwnPropertyDescriptor;var jd=Object.getOwnPropertyNames;var Bd=Object.prototype.hasOwnProperty;var Nl=(t,e)=>{for(var n in e)Zi(t,n,{get:e[n],enumerable:!0})},Wd=(t,e,n,s)=>{if(e&&typeof e=="object"||typeof e=="function")for(let i of jd(e))!Bd.call(t,i)&&i!==n&&Zi(t,i,{get:()=>e[i],enumerable:!(s=zd(e,i))||s.enumerable});return t};var Ud=t=>Wd(Zi({},"__esModule",{value:!0}),t);var ny={};Nl(ny,{changeCredentials:()=>updateLocalCredentials,confirm:()=>ld,connected:()=>Qg,discard:()=>cd,enter:()=>ad,logout:()=>wd,messageError:()=>is,prepare:()=>ey,project:()=>fn,remembered:()=>id,request:()=>ty,restore:()=>ud,self:()=>pn,sessionAlive:()=>hd,startLocal:()=>pa,subscribe:()=>Jg,transportAvailable:()=>ma,who:()=>X});var K={theme:"dark",scale:"normal",accentColor:"violet",showMessagePreview:!0,audioProfile:"custom",readReceiptsEnabled:!0,lastSeenEnabled:!0,notifyMessage:!0,notifyFriend:!0,notifyGroup:!0,notifyServer:!0,mentionHighlightEnabled:!0,awayMinutes:5,dmPolicy:"all",mutes:{},serverModes:{},callFeedbackEnabled:!1,hiddenBadges:{},defaultCallGain:1,enterToSend:!0,saveDrafts:!0,reduceMotion:!1,readableText:!1,highContrast:!1,visibleFocus:!0,hideTyping:!1,echoCancellation:!0,noiseSuppression:!0,autoGainControl:!0};var Y={apiKey:"AIzaSyCQkNBsxavYM6qy7mYh5B-QuydiLGjS3XA",authDomain:"xxxchat-223a3.firebaseapp.com",databaseURL:"https://xxxchat-223a3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"xxxchat-223a3",storageBucket:"xxxchat-223a3.firebasestorage.app",messagingSenderId:"585003432671",appId:"1:585003432671:web:9d73bebbbb01fc68d2476a",measurementId:"G-H8THG8S692"};var Fe={};Nl(Fe,{assert:()=>H,bump:()=>lg,cancelEnd:()=>Ei,commit:()=>Ii,dmId:()=>sa,entries:()=>J_,getOwn:()=>Z_,handle:()=>ss,isDenied:()=>da,isObject:()=>na,isPrepared:()=>_a,keepOnly:()=>Si,key:()=>gh,keys:()=>mh,liveConnection:()=>ua,logout:()=>wa,markPrepared:()=>ya,memberId:()=>ra,messageError:()=>is,now:()=>ta,observed:()=>rg,oldDm:()=>ia,optional:()=>fa,ordered:()=>os,pairId:()=>_h,parsePath:()=>yh,pathKey:()=>eg,project:()=>fn,read:()=>as,refValue:()=>sg,resetReads:()=>vh,rev:()=>aa,roomKey:()=>tg,rootPath:()=>fh,segment:()=>wi,self:()=>pn,setEnd:()=>ha,staffRole:()=>vi,staged:()=>ph,startLocal:()=>pa,sub:()=>ca,syncReady:()=>ga,tab:()=>Q_,test:()=>Rt,text:()=>bi,transact:()=>og,transportAvailable:()=>ma,values:()=>X_,whenChange:()=>la,who:()=>X,write:()=>ag});var Al=()=>{};/**
  * @license
@@ -2771,6 +2792,7 @@ const BlobDecode=(()=>{
     image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.4" cy="9" r="1.2"/><path d="m4 17 4.8-4.6 3.3 3.4 3.8-5 4.6 5.9"/>',
     file: '<path d="M13.5 3.5H6a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5Zm0 0v6h6M8.5 13h7m-7 4h5"/>',
     download: '<path d="M12 3.5v11m-4-4 4 4 4-4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/>',
+    relaunch: '<path d="M20 11a8 8 0 1 0-2.4 6.4M20 5v6h-6"/>',
     upload: '<path d="M12 15V4m-4 4 4-4 4 4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/>',
     monitor: '<rect x="3" y="4.5" width="18" height="13" rx="2"/><path d="M12 17.5V21m-4 0h8"/>',
     mountain: '<path d="m3 18 6.3-10.2 3.2 5.1L15 9.2 21 18H3Zm4.6-7.4L9.4 12l1.6-1.2"/><circle cx="16.8" cy="5.6" r="1"/>',
@@ -2803,6 +2825,8 @@ const BlobDecode=(()=>{
     link: '<path d="m9.5 14.5 5-5m-7.2 6.7-1 1a3 3 0 0 1-4.2-4.2l4.3-4.3a3 3 0 0 1 4.2 0m2.8 6.6a3 3 0 0 0 4.2 0l4.3-4.3a3 3 0 1 0-4.2-4.2l-1 1" transform="translate(0 -.6) scale(.97)"/>',
     wave: '<path d="M20.5 11.6a7.9 7.9 0 0 1-8.2 8 9 9 0 0 1-3.6-.7L4 20.2l1.2-4.1a7.8 7.8 0 0 1-1.3-4.5 8 8 0 0 1 8.3-7.8 8 8 0 0 1 8.3 7.8Z"/><path d="M8.6 12c1.4 0 1.7-2 3.5-2 1.9 0 2 2 3.7 2"/>',
     typhon: '<path fill="currentColor" stroke="none" fill-rule="evenodd" transform="translate(0 2.3) scale(0.1143)" d="M 0,11 L 29,79 L 14,157 L 73,169 L 116,159 L 147,136 L 186,144 L 172,117 L 209,111 L 147,61 L 101,56 L 80,0 L 60,50 Z M 110,76 L 136,81 L 121,96 Z"/>',
+    crown: '<path d="M5 19h14M5 19l1.5-11 4.5 5 1-9 1 9 4.5-5 1.5 11"/>',
+    star: '<path d="m12 3.5 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2-4.5-4.4 6.2-.9Z"/>',
   };
   function svg(name, extra = '') {
     return `<svg class="icon icon-${name} ${extra}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons['nav-chat']}</svg>`;
@@ -2848,9 +2872,9 @@ function saveLocal(key,value) { try { if(value===null) localStorage.removeItem(k
 let token=null,generation=0,signalCursor=0,syncController,connected=false,presenceInterval=0,rtConnected=false,expiryTimer;
 const localJSON=(key,fallback)=>{try{return JSON.parse(readLocal(key))??fallback}catch{return fallback}};
 const mediaQuery = matchMedia('(prefers-color-scheme: light)');
-const settingsDefaults={theme:'dark',scale:'normal',accentColor:'blue',showMessagePreview:true,audioProfile:'custom',readReceiptsEnabled:true,lastSeenEnabled:true,
+const settingsDefaults={theme:'dark',scale:'normal',accentColor:'violet',showMessagePreview:true,audioProfile:'custom',readReceiptsEnabled:true,lastSeenEnabled:true,
   notifyMessage:true,notifyFriend:true,notifyGroup:true,notifyServer:true,notifSysEnabled:false,chatSoundEnabled:true,mentionSoundEnabled:true,
-  mentionHighlightEnabled:true,awayMinutes:5,dmPolicy:'all',mutes:{},serverModes:{},callFeedbackEnabled:false,hiddenBadges:{},defaultCallGain:1,enterToSend:true,saveDrafts:true,reduceMotion:false,readableText:false,highContrast:false,visibleFocus:true,hideTyping:false,echoCancellation:true,noiseSuppression:true,autoGainControl:true};
+  mentionHighlightEnabled:true,awayMinutes:5,dmPolicy:'all',mutes:{},serverModes:{},callFeedbackEnabled:true,hiddenBadges:{},enterToSend:true,saveDrafts:true,reduceMotion:false,readableText:false,highContrast:false,hideTyping:false,echoCancellation:true,noiseSuppression:true};
 const eventTypes={message:{label:'Wiadomości',icon:'nav-chat',key:'notifyMessage',tone:'cobalt'},friend:{label:'Znajomi',icon:'user-plus',key:'notifyFriend',tone:'sea'},
   group:{label:'Grupy',icon:'users',key:'notifyGroup',tone:'plum'},server:{label:'Kanały',icon:'hash',key:'notifyServer',tone:'sand'},
   serverInvite:{label:'Zaproszenia na serwery',icon:'server',key:'notifyServer',tone:'cobalt'},call:{label:'Połączenia',icon:'phone',key:'notifyMessage',tone:'plum'},report:{label:'Zgłoszenia',icon:'flag',key:null,tone:'slate'},announcement:{label:'Ogłoszenia',icon:'bell',key:null,tone:'cobalt'}};
@@ -2918,6 +2942,7 @@ function wire(m, own){
 function becomeConnected(value) {connected=value;const alert=$('#network-alert');if(alert)alert.hidden=value||!db.profile; const el=$('#network-state'); if(el){el.classList.toggle('offline',!value);el.textContent=value?'Połączono':'Rozłączono · Ponawianie…';}}
 function mirrorNoticesAndSystem(settings,uid,system){
   const {mutes,serverModes,dmPolicy,awayMinutes}=settings;
+  saveLocal(localSettingsKey(uid),JSON.stringify(settings));
   saveLocal('blob_local_notice_v1_'+encodeURIComponent(uid),JSON.stringify({mutes,serverModes,dmPolicy,awayMinutes}));
   for(const [field,key] of Object.entries({readReceiptsEnabled:'xxxchat_read_receipts',mentionHighlightEnabled:'xxxchat_mention_highlight'}))saveLocal(key,settings[field]?'1':'0');
   if(typeof system?.downloadUrl==='string')saveLocal('xxxchat_download_url',system.downloadUrl);
@@ -3125,8 +3150,9 @@ async function mediaURL(id){
     const promise=(async()=>{
       const cached=await mediaStore.get(id);
       if(cached&&g===generation)return URL.createObjectURL(cached);
+      if(cached&&g!==generation){mediaCache.delete(id);return null;}
       const blob=await api('media/'+encodeURIComponent(id),{binary:true});
-      if(g!==generation)return null;
+      if(g!==generation){mediaCache.delete(id);return null;}
       mediaStore.put(id,blob);
       return URL.createObjectURL(blob);
     })().catch(()=>{if(mediaCache.get(id)===promise)mediaCache.delete(id);return null;});
@@ -3168,11 +3194,11 @@ function downloadBlob(blob,name){ const url=URL.createObjectURL(blob),a=document
   const current = (yes, type = 'page') => yes ? `aria-current="${type}"` : '';
   const pressed = yes => `aria-pressed="${Boolean(yes)}"`;
   function applyTheme() {
-    document.documentElement.dataset.theme = db.settings.theme === 'system' ? (mediaQuery.matches ? 'light' : 'dark') : db.settings.theme;
-    document.documentElement.dataset.scale = db.settings.scale;
+    document.documentElement.dataset.theme = 'dark';
+    document.documentElement.dataset.scale = db.settings.scale || 'normal';
     document.documentElement.dataset.accent = db.settings.accentColor || 'violet';
     const root=document.documentElement;
-    for(const [key,cls] of Object.entries({reduceMotion:'reef-reduce-motion',readableText:'reef-readable-text',highContrast:'reef-high-contrast',visibleFocus:'reef-visible-focus'}))root.classList.toggle(cls,!!db.settings[key]);
+    for(const [key,cls] of Object.entries({reduceMotion:'reef-reduce-motion',readableText:'reef-readable-text',highContrast:'reef-high-contrast'}))root.classList.toggle(cls,!!db.settings[key]);
   }
   function railControl(view, label, mark, active, number = 0) {
     return `<button type="button" ${attrs('navigate',bind('view',view))} class="rail-action tip${active ? ' is-active' : ''}${view === 'profile' ? ' rail-profile' : ''}" data-tip-pos="right" data-tip="${esc(label)}" aria-label="${esc(label + (number ? ` (${number} nieprzeczytane)` : ''))}" ${current(active)}><span class="rail-icon-box">${view === 'profile' ? avatar(db.profile,db.settings.lastSeenEnabled && isOnline(db.profile)) : svg(mark)}${counter(number)}</span><span class="rail-label">${esc(label)}</span></button>`;
@@ -3209,7 +3235,7 @@ function downloadBlob(blob,name){ const url=URL.createObjectURL(blob),a=document
     if (draftText.trim()) preview = `<span class="row-mini ellipsis is-draft"><span>Wersja robocza:</span> ${esc(draftText)}</span>`;
     else if(db.settings.showMessagePreview!==false) {
       const author = last?.from === 'me' && chat.type !== 'self' ? 'Ty: ' : chat.type === 'group' && last ? `${(person(last.from)?.name || 'Uczestnik').split(' ')[0]}: ` : '';
-      const body = last?.body.replace(/\s+/g,' ') || (last?.attachment ? (last.attachment.kind === 'image' ? 'Zdjęcie' : last.attachment.name) : 'Brak wiadomości');
+      const body = (last?.body??'').replace(/\s+/g,' ') || (last?.attachment ? (last.attachment.kind === 'image' ? 'Zdjęcie' : last.attachment.name) : 'Brak wiadomości');
       preview = `<span class="row-mini ellipsis">${last?.attachment ? svg(last.attachment.kind === 'image' ? 'image' : 'file') : ''}${author ? `<span>${esc(author)}</span>` : ''}${esc(body)}</span>`;
     }
     const sub = (preview || hasUnread || chat.muted) ? `<div class="row-sub">${preview || '<span></span>'}${hasUnread ? counter(chat.unread,false,chat.unreadMore) : chat.muted ? svg('muted') : ''}</div>` : '';
@@ -3252,9 +3278,8 @@ function downloadBlob(blob,name){ const url=URL.createObjectURL(blob),a=document
       sidebar.innerHTML = `${sideHead('Serwery',iconBtn('server-add','Dodaj serwer','plus','aria-haspopup="dialog"','new-action','bottom-edge'))}
         <div class="side-tools">${searchField('server-query',ui.serverQuery,'Szukaj serwerów',true)}</div><div class="side-list scroll" id="sidebar-list">${serverRows()}</div>`;
     } else if (ui.view === 'friends') {
-      sidebar.innerHTML = `${sideHead('Znajomi')}
-        <div class="side-list simple scroll" id="sidebar-list"><div class="side-label">Kontakty</div>${sideTab('friend-tab','all','Wszyscy znajomi','users',ui.friendTab === 'all')}${sideTab('friend-tab','online','Dostępni','user',ui.friendTab === 'online')}</div>
-        <div class="side-footer">${sideTab('navigate','chats','Wróć do czatów','back')}</div>`;
+      sidebar.innerHTML = `${sideHead('Znajomi',iconBtn('navigate','Wróć do czatów','back',bind('view','chats')))}
+        <div class="side-list simple scroll" id="sidebar-list"><div class="side-label">Kontakty</div>${sideTab('friend-tab','all','Wszyscy znajomi','users',ui.friendTab === 'all')}${sideTab('friend-tab','online','Dostępni','user',ui.friendTab === 'online')}</div>`;
     } else if (ui.view === 'notifications') {
       const unread=regularUnreadCount();
       const invites=pendingInviteCount();
@@ -3360,16 +3385,18 @@ function downloadBlob(blob,name){ const url=URL.createObjectURL(blob),a=document
       day=next;previous=m;return html;
     }).join('');
   }
-  function composer(thread){
+  function composer(thread,blocked=false){
     const placeholder=thread.channel?`Napisz na #${thread.channel.name}…`:'Napisz wiadomość…';
-    return `<p id="thread-typing" class="typing-label" aria-live="polite" hidden></p><form class="composer" id="composer" autocomplete="off"><div id="pending-reply"></div><div id="pending-attachment"></div><div class="compose-row">
-       <div class="compose-field">${iconBtn('emoji-menu','Dodaj emoji','smile','aria-expanded="false" aria-controls="pop-root"','','top')}<textarea id="message-input" rows="1" maxlength="6000" placeholder="${esc(placeholder)}" aria-label="Treść wiadomości">${esc(draft(thread.path))}</textarea></div>
+    const disabled=blocked?' disabled':'';
+    return `${blocked?`<div class="list-frame" style="margin:8px 16px;color:var(--danger)">Zablokowano tę osobę. Odblokuj ją w Ustawieniach → Prywatność, aby pisać.</div>`:''}<p id="thread-typing" class="typing-label" aria-live="polite" hidden></p><form class="composer" id="composer" autocomplete="off"><div id="pending-reply"></div><div id="pending-attachment"></div><div class="compose-row">
+       <div class="compose-field">${iconBtn('emoji-menu','Dodaj emoji','smile','aria-expanded="false" aria-controls="pop-root"','','top')}<textarea id="message-input" rows="1" maxlength="6000" placeholder="${esc(placeholder)}" aria-label="Treść wiadomości"${disabled}>${esc(draft(thread.path))}</textarea></div>
        ${iconBtn('attach-menu','Dodaj załącznik lub ankietę','plus','aria-expanded="false" aria-controls="pop-root"','','top')}
-       <button type="submit" class="icon-btn send tip" data-tip="Wyślij wiadomość" data-tip-pos="edge" aria-label="Wyślij wiadomość" id="send">${svg('send')}</button></div></form>`;
+       <button type="submit" class="icon-btn send tip" data-tip="Wyślij wiadomość" data-tip-pos="edge" aria-label="Wyślij wiadomość" id="send"${disabled}>${svg('send')}</button></div></form>`;
   }
   function threadView(thread){
+    const blocked=!thread.channel&&thread.chat?.type==='direct'&&db.blocked.includes(thread.chat.person);
     return `<section class="thread" aria-label="${thread.channel?'Kanał '+esc(thread.channel.name):'Rozmowa: '+esc(thread.face.name)}">${threadHeader(thread)}${threadSearchBar(thread)}
-    <div class="chat-log scroll" tabindex="0" role="region" aria-label="Historia wiadomości" id="chat-log" ${bind('thread',thread.key)}><div class="transcript" id="transcript">${transcript(thread)}</div></div>${composer(thread)}</section>`;
+    <div class="chat-log scroll" tabindex="0" role="region" aria-label="Historia wiadomości" id="chat-log" ${bind('thread',thread.key)}><div class="transcript" id="transcript">${transcript(thread)}</div></div>${composer(thread,blocked)}</section>`;
   }
   function categoryChannels(s,channel){
     const staff=['owner','mod'].includes(s.role);
@@ -3522,7 +3549,8 @@ function downloadBlob(blob,name){ const url=URL.createObjectURL(blob),a=document
   function settingGroup(rows,caption=''){return `<section class="settings-group">${caption?`<h3 class="settings-cap">${esc(caption)}</h3>`:''}<div class="list-frame">${rows}</div></section>`;}
   function localNote(text){return `<p class="local-note">${svg('info')}${esc(text)}</p>`;}
   const badgeLabels={og:'OG',friend:'Znajomy',ceo:'CEO',technik:'Technik',supporter:'Wspierający',supporterPlus:'Wspierający+'};
-  function badgeHTML(p){ const list=(p.badges||[]).filter(k=>badgeLabels[k]);return list.length?`<div class="badge-list">${list.map(k=>`<span class="badge-tag">${svg('shield')}${badgeLabels[k]}</span>`).join('')}</div>`:''; }
+const badgeIcons={og:'typhon',friend:'user',ceo:'crown',technik:'gear',supporter:'star',supporterPlus:'wave'};
+  function badgeHTML(p){ const list=(p.badges||[]).filter(k=>badgeLabels[k]);return list.length?`<div class="badge-list">${list.map(k=>`<span class="badge-tag">${svg(badgeIcons[k]||'shield')}${badgeLabels[k]}</span>`).join('')}</div>`:''; }
   function profileDirty(){return !!ui.profileEdit&&Object.keys(ui.profileBase).some(k=>ui.profileBase[k]!==ui.profileEdit[k]);}
   function profileHero(e){
     return `<div class="profile-hero">${e.banner?`<div class="profile-banner"><img data-media="${esc(e.banner)}" alt="Baner profilu" hidden></div>`:''}<div class="profile-top">${avatar({...db.profile,...e},false,'profile-photo-edit')}
@@ -3530,7 +3558,7 @@ function downloadBlob(blob,name){ const url=URL.createObjectURL(blob),a=document
   }
   function profileHTML(){
     const e=profileEditor(),disabled=!profileDirty();
-    return `${paneHeader('Twój profil',button('logout','Wyloguj',{icon:'logout',css:'danger'}))}<div class="pane-scroll scroll"><div class="pane narrow settings-pane account-pane"><form class="profile-card" id="profile-form">
+    return `${paneHeader('Twój profil')}<div class="pane-scroll scroll"><div class="pane narrow settings-pane account-pane"><form class="profile-card" id="profile-form">
          ${profileHero(e)}
          <div class="profile-fields">
            <label class="profile-field label-input">${svg('user')}Nazwa wyświetlana<input name="name" value="${esc(e.name)}" maxlength="50" required autocomplete="off"></label>
@@ -3578,15 +3606,14 @@ function downloadBlob(blob,name){ const url=URL.createObjectURL(blob),a=document
           <button type="button" class="password-eye" data-toggle-password aria-label="Pokaż hasło" aria-pressed="false">${svg('eye')}</button>
         </span>
       </div>`;
-    return `<section class="settings-group"><h3 class="settings-cap">Konto TYPHON</h3><div class="list-frame"><div class="setting">${settingText('Adres e-mail',email||'Nieznany')}<span class="small" style="color:var(--accent-ink)">Służy do logowania i resetu hasła.</span></div></div></section>
+    return `<section class="settings-group"><h3 class="settings-cap">Konto TYPHON</h3><div class="list-frame"><div class="setting">${settingText('Adres e-mail',email||'Nieznany')}<span class="small" style="color:var(--accent-ink)">Służy do logowania.</span></div></div></section>
     <section class="settings-group"><h3 class="settings-cap">Zmiana hasła</h3><form id="account-security-form" class="list-frame">
       ${pwField('currentPassword','Obecne hasło','Potwierdź, że to Ty zarządzasz tym kontem.',1)}
       ${pwField('newPassword','Nowe hasło','Minimum 12 znaków.',12)}
       ${pwField('confirmPassword','Powtórz nowe hasło','Musi być identyczne jak wyżej.',12)}
       <div class="setting" style="justify-content:flex-end">${button('','Zmień hasło',{icon:'lock',css:'primary',type:'submit'})}</div>
     </form></section>
-    <section class="settings-group"><h3 class="settings-cap">Reset hasła</h3><div class="list-frame"><p class="local-note">Jeśli nie pamiętasz hasła, wyloguj się i wybierz „Nie pamiętam hasła” na ekranie logowania — wyślemy link na ${esc(email||'Twój e-mail')}. Hasła i sesje obsługuje Firebase Authentication; adres e-mail nie jest widoczny dla innych użytkowników TYPHON.</p></div></section>
-    <section class="settings-group"><h3 class="settings-cap">Wylogowanie</h3><div class="list-frame"><div class="setting">${settingText('Zakończ sesję','Wylogujesz się z TYPHON na tym urządzeniu.')}${button('logout','Wyloguj',{icon:'logout',css:'danger'})}</div></div></section>`;
+`;
   }
   async function beginAccountCredentialChange(form,regeneration=false){
     if(regeneration||credentialBusy||form.dataset.busy)return;
@@ -3604,77 +3631,68 @@ function downloadBlob(blob,name){ const url=URL.createObjectURL(blob),a=document
     let rows='',actions='';
     switch(ui.setting){
       case 'appearance':
-        rows=settingGroup(selectSetting('theme','Motyw','Kolor tła i paneli aplikacji.',[['dark','Ciemny'],['light','Jasny'],['system','Jak w systemie']])+
-          selectSetting('scale','Rozmiar interfejsu','Rozmiar tekstu i odstępy w całej aplikacji.',[['compact','Kompaktowy'],['normal','Standardowy'],['large','Powiększony']])+
-          selectSetting('accentColor','Kolor akcentu','Kolor zaznaczeń, przycisków i elementów aktywnych.',[['blue','Niebieski'],['violet','Fioletowy'],['teal','Turkusowy'],['orange','Pomarańczowy'],['rose','Różowy']])+
-          toggleSetting('showMessagePreview','Podgląd ostatniej wiadomości','Pokaż lub ukryj treść ostatniej wiadomości na liście czatów.'),'Wygląd');
-        rows+=localNote('Motyw, rozmiar, kolor akcentu i podglądy są synchronizowane z ustawieniami konta.');break;
+        rows=settingGroup(selectSetting('scale','Rozmiar interfejsu','Skaluje cały interfejs aplikacji.',[['compact','Kompaktowy'],['normal','Standardowy'],['large','Powiększony']])+
+          selectSetting('accentColor','Kolor akcentu','Kolor zaznaczeń, przycisków i elementów aktywnych.',[['violet','Kosmiczny'],['blue','Niebieski'],['teal','Turkusowy'],['orange','Pomarańczowy'],['rose','Różowy']]),'Wygląd');break;
       case 'audio':
         rows=settingGroup(selectSetting('audioProfile','Profil audio','Gotowe zestawy ustawień mikrofonu. Możesz później zmienić każdą opcję ręcznie.',[['custom','Ręczny'],['speech','Wyraźna mowa'],['quiet','Ciche pomieszczenie']])+
           `<label class="setting">${settingText('Mikrofon','Urządzenie wejściowe używane przy dołączaniu do rozmowy.')}${customPicker('','',[['','Domyślny']],'id="audio-input" aria-label="Mikrofon"')}</label>`+
-          `<label class="setting">${settingText('Głośniki','Urządzenie wyjściowe; wybór zależy od obsługi przeglądarki.')}${customPicker('','',[['','Domyślne']],'id="audio-output" aria-label="Głośniki"')}</label>`+
-          settingAction('Dostęp do urządzeń','Sprawdź uprawnienia i odśwież listę urządzeń.','audio-permission','Sprawdź urządzenia','mic')+
-          `<label class="setting">${settingText('Głośność rozmów','Głośność przychodzącego dźwięku WebRTC.')}<input name="defaultCallGain" data-setting="defaultCallGain" type="range" min="0" max="1" step="0.05" value="${db.settings.defaultCallGain}" aria-label="Głośność rozmów"></label>`+
-          toggleSetting('echoCancellation','Redukcja echa','Przekazuj przeglądarce żądanie redukcji echa mikrofonu.')+
-          toggleSetting('noiseSuppression','Redukcja szumów','Przekazuj przeglądarce żądanie tłumienia szumów.')+
-          toggleSetting('autoGainControl','Automatyczna regulacja mikrofonu','Pozwól przeglądarce automatycznie regulować poziom wejścia.')+
-          toggleSetting('callFeedbackEnabled','Ocena jakości rozmów','Zaproponuj opinię po co czwartej nawiązanej rozmowie z daną osobą.'),'Urządzenia i przetwarzanie dźwięku');
+          `<label class="setting">${settingText('Głośniki','Urządzenie wyjściowe używane podczas rozmów.')}${customPicker('','',[['','Domyślne']],'id="audio-output" aria-label="Głośniki"')}</label>`+
+          settingAction('Dostęp do urządzeń','Odśwież listę podłączonych urządzeń.','audio-permission','Sprawdź urządzenia','mic')+
+          toggleSetting('echoCancellation','Redukcja echa','Odfiltrowuje echo z mikrofonu podczas rozmów.')+
+          toggleSetting('noiseSuppression','Redukcja szumów','Odfiltrowuje hałas tła z mikrofonu.')+
+          toggleSetting('callFeedbackEnabled','Ocena jakości rozmów','Zaproponuj opinię po co czwartej rozmowie z daną osobą.'),'Urządzenia i przetwarzanie dźwięku');
         rows+=`<section class="settings-group"><h3 class="settings-cap">Test mikrofonu</h3><div class="list-frame"><div class="setting"><span><strong>Poziom wejściowy</strong><span class="small" id="mic-test-status">Test nie jest aktywny.</span></span>${button('mic-test-toggle','Rozpocznij test',{icon:'mic'})}</div><div class="reef-audio-meter" role="meter" aria-label="Poziom sygnału mikrofonu" aria-valuemin="0" aria-valuemax="100"><span id="mic-test-level"></span></div></div></section>`;
-        rows+=localNote('Test używa mikrofonu tylko do chwilowego pomiaru poziomu. Dźwięk nie jest odtwarzany ani wysyłany do rozmówcy. Wybór urządzeń jest lokalny na tym urządzeniu. Zmiany redukcji echa i szumów działają przy kolejnym uruchomieniu mikrofonu.');break;
+        rows+=localNote('Pomiar poziomu trwa tylko podczas testu; dźwięk nie jest wysyłany. Zmiany redukcji echa i szumów stosuje się przy kolejnym uruchomieniu mikrofonu.');break;
       case 'chats':
         rows=settingGroup(toggleSetting('enterToSend','Enter wysyła wiadomość','Wyłącz, aby Enter dodawał nową linię. Shift + Enter zawsze dodaje nową linię.')+
           toggleSetting('saveDrafts','Zapisuj wersje robocze','Zapamiętuj niedokończone wiadomości lokalnie na tym urządzeniu.'),'Pisanie');
-        rows+=localNote('Wyłączenie zapisywania szkiców usuwa ich kopie z localStorage. Aktualnie wpisany tekst pozostaje w pamięci do zamknięcia karty.');
-        rows+=settingGroup(settingAction('Czaty grupowe','Wybierz znajomych, nazwę i zdjęcie grupy.','new-group','Utwórz grupę','plus',{css:'primary'})+
-          (db.chats.filter(c=>c.type==='group').map(c=>`<button type="button" class="record" ${attrs('manage-group',bind('id',c.id))}>${avatar(c)}<span class="record-main"><strong class="record-name ellipsis">${esc(c.name)}</strong><span class="record-sub">${c.members.length+1} os.</span></span>${svg('chevron','setting-item-icon')}</button>`).join('')||empty('users','Brak grup','Utworzone grupy pojawią się tutaj.')),'Grupy');break;
+        rows+=localNote('Po wyłączeniu szkice są usuwane przy zamknięciu aplikacji.');break;
       case 'notifications':
         rows=settingGroup(toggleSetting('notifyMessage','Wiadomości i połączenia','Pokaż aktywność rozmów w panelu powiadomień.')+
           toggleSetting('notifyFriend','Znajomi','Zaproszenia i zmiany ich statusu.')+
           toggleSetting('notifyGroup','Grupy','Zaproszenia i wiadomości czatów grupowych.')+
           toggleSetting('notifyServer','Serwery','Kanały tekstowe oraz zaproszenia na serwery.'),'Skrzynka');
-        rows+=settingGroup(toggleSetting('notifSysEnabled','Powiadomienia systemowe','Lokalna opcja tej przeglądarki; wymaga jej zgody.')+
+        rows+=settingGroup(toggleSetting('notifSysEnabled','Powiadomienia systemowe','Powiadomienia na pulpicie, także gdy TYPHON jest w tle.')+
           toggleSetting('chatSoundEnabled','Dźwięki powiadomień','Główny przełącznik dźwięków wiadomości, kanałów i połączeń.')+
           toggleSetting('mentionSoundEnabled','Dźwięk wzmianek','Lokalny osobny sygnał przy wzmiance.')+
           toggleSetting('mentionHighlightEnabled','Wyróżniaj wzmianki','Podświetl wzmianki odnoszące się do Ciebie.')+
           selectSetting('dmPolicy','Powiadomienia DM','Nie blokuje dostępu do rozmowy.',[['all','Wszystkie'],['friends','Tylko znajomi'],['none','Wyłączone']]),'Dźwięki i wiadomości prywatne');
-        rows+=settingGroup(`<div class="setting"><span><strong>Zgoda przeglądarki</strong><span class="small" id="notification-permission">${esc(notificationPermissionText())}</span></span>${button('grant-notifications','Sprawdź zgodę',{icon:'bell'})}</div>`);
         if(db.servers.length)rows+=settingGroup(db.servers.map(s=>`<div class="setting">${settingText(s.name,'Aktywność kanałów tekstowych.')}${customPicker('',db.settings.serverModes?.[s.id]||'all',[['all','Wszystkie'],['mentions','Tylko wzmianki'],['none','Wyłączone']],`data-server-mode="${esc(s.id)}" aria-label="Powiadomienia: ${esc(s.name)}"`)}</div><label class="setting">${settingText('Wycisz serwer','Nie pokazuj powiadomień z tego serwera.') }<input type="checkbox" role="switch" data-server-muted="${esc(s.id)}" ${muted('server:'+s.id)?'checked':''} aria-label="Wycisz serwer: ${esc(s.name)}"></label>`).join(''),'Serwery');
-        rows+=localNote('Tryby serwerów i filtrowanie DM synchronizują się z kontem. Zgoda systemowa i dźwięki są zapisywane tylko w tej przeglądarce.');break;
+        rows+=localNote('Ustawienia synchronizują się z kontem.');break;
       case 'privacy':
         rows=settingGroup(toggleSetting('lastSeenEnabled','Pokazuj mój status aktywności','Gdy wyłączysz, inni nie zobaczą Twojego statusu ani ostatniej aktywności.')+
           toggleSetting('readReceiptsEnabled','Potwierdzenia odczytu','Gdy wyłączysz, TYPHON nie wysyła potwierdzeń przeczytania wiadomości.')+
+          toggleSetting('showMessagePreview','Podgląd ostatniej wiadomości','Pokaż lub ukryj treść ostatniej wiadomości na liście czatów.')+
           selectSetting('awayMinutes','Automatyczny status „Zaraz wracam”','Przełącz po okresie bezczynności, poza rozmową głosową.',[[0,'Wyłączony'],[5,'5 min'],[10,'10 min'],[15,'15 min'],[30,'30 min']]),'Aktywność i odczyt');
         rows+=settingGroup(db.blocked.length?db.blocked.map(id=>{const p=person(id);return p?personRecord(p,button('unblock','Odblokuj',{more:bind('id',id)})):'';}).join(''):empty('lock','Brak blokad','Zablokujesz użytkownika w menu znajomych lub jego profilu.'),'Zablokowani');break;
       case 'badges':
-        rows=settingGroup((db.profile.badges||[]).length?(db.profile.badges||[]).map(key=>`<label class="setting">${settingText(badgeLabels[key]||key,'Widoczność tej odznaki dla innych użytkowników.') }<input type="checkbox" role="switch" data-badge-visible="${esc(key)}" ${db.settings.hiddenBadges[key]?'':'checked'} aria-label="Widoczność: ${esc(badgeLabels[key]||key)}"></label>`).join(''):empty('shield','Nie masz jeszcze odznak','Odznaki pojawią się tutaj, gdy zostaną Ci przyznane.'),'Twoje odznaki');
-        rows+=localNote('Wyłącz przełącznik, aby ukryć daną odznakę innym użytkownikom.');break;
+        rows=settingGroup((db.profile.badges||[]).length?(db.profile.badges||[]).map(key=>`<label class="setting badge-setting">${svg(badgeIcons[key]||'shield')}<span><strong>${esc(badgeLabels[key]||key)}</strong><span class="small">Widoczność tej odznaki dla innych użytkowników.</span></span><input type="checkbox" role="switch" data-badge-visible="${esc(key)}" ${db.settings.hiddenBadges[key]?'':'checked'} aria-label="Widoczność: ${esc(badgeLabels[key]||key)}"></label>`).join(''):empty('shield','Nie masz jeszcze odznak','Odznaki pojawią się tutaj, gdy zostaną Ci przyznane.'),'Twoje odznaki');break;
       case 'accessibility':
         rows=settingGroup(toggleSetting('reduceMotion','Ogranicz animacje','Wyłącza ozdobne przejścia i ogranicza ruch interfejsu.')+
-          toggleSetting('readableText','Czytelniejszy tekst','Zwiększa czytelność tekstu w rozmowach i panelach.')+
+          toggleSetting('readableText','Większy tekst','Powiększa tekst w całej aplikacji.')+
           toggleSetting('highContrast','Wyższy kontrast','Wzmacnia obramowania i kontrast elementów.')+
-          toggleSetting('visibleFocus','Wyraźny fokus klawiatury','Pokazuje wyraźne obramowanie aktywnego elementu.')+
-          toggleSetting('hideTyping','Ukryj wskaźnik „pisze…”','Ukrywa wskaźniki pisania przychodzące i nie wysyła Twojego wskaźnika.'),'Czytelność');
-        rows+=settingGroup(`<div class="setting">${settingText('Ctrl + K','Otwórz szybkie przełączanie rozmów.')}</div><div class="setting">${settingText('Alt + M','Przenieś fokus do pola wiadomości w otwartym czacie.')}</div><div class="setting">${settingText('Alt + ← / →','Przełączaj się między bezpośrednimi rozmowami.')}</div><div class="setting">${settingText('Enter / Shift + Enter','Wysyłanie wiadomości lub nowy wiersz – zależnie od ustawienia.')}</div>`,'Skróty klawiszowe');
-        rows+=localNote('Skróty działają, gdy TYPHON ma fokus. Skróty przeglądarki mogą być przechwytywane tylko w aktywnym oknie aplikacji.');break;
+          toggleSetting('hideTyping','Ukryj wskaźnik „pisze…”','Ukrywa wskaźniki pisania przychodzące i nie wysyła Twojego wskaźnika.'),'Czytelność');break;
       case 'reports':
         actions=button('create-report','Nowe zgłoszenie',{icon:'plus',css:'primary'});
         ui.reportTab='mine';rows=`<div id="report-rows">${reportHTML()}</div>`;break;
       case 'info': {
-        const us = window.reefUpdateState || {status:'idle',version:null,progress:0,detail:''};
-        const avail = us.status === 'available';
-        const downloading = us.status === 'downloading';
-        const btnLabel = avail ? 'Zainstaluj' : 'Sprawdź';
-        const btnIcon = avail ? 'download' : 'search';
-        const btnAction = avail ? 'start-update' : 'check-update';
-        const statusText = avail ? ('Dostępna wersja ' + (us.version||'')) : (downloading ? ('Pobieranie… ' + Math.round(us.progress||0) + '%') : releaseVersion());
-        rows = settingGroup(`<div class="setting">${settingText('Aktualizacja TYPHON','Sprawdź i zainstaluj nową wersję aplikacji.')}<span class="small" id="update-status-text">${esc(statusText)}</span></div>` +
-          settingAction('Sprawdź aktualizacje','Pobierz i zainstaluj najnowszą wersję TYPHON.',btnAction,btnLabel,btnIcon) +
-          (downloading ? `<div class="setting"><div style="flex:1;background:var(--line);border-radius:4px;height:6px;overflow:hidden"><div style="width:${Math.max(0,Math.min(100,us.progress||0))}%;height:100%;background:var(--accent)"></div></div><span class="small">${esc(us.detail||'')}</span></div>` : ''),
-          'Aktualizacje');
-        rows += localNote('Aktualizacja wymaga połączenia z internetem. W przeglądarce pobierz najnowszy plik z GitHub Releases.');
-        rows += releaseSettings();
-        rows += settingGroup(`<div class="setting">${settingText('Konto TYPHON','Logowanie jest obsługiwane lokalnie. Nie używamy Firebase Authentication.')}</div><div class="setting">${settingText('Typhon Decode','Warstwa obfuskacji treści wiadomości; nie jest szyfrowaniem kryptograficznym.')}</div><div class="setting">${settingText('Technologia','Pojedynczy plik HTML, lokalne konto i Firebase Realtime Database.')}</div>`,'O TYPHON');
-        rows += localNote('Typhon Decode nie jest szyfrowaniem end-to-end (E2EE). Nie traktuj go jako zabezpieczenia poufnych danych.');break; }
+        const us = window.reefUpdateState || {status:'idle',version:null,progress:0,detail:'',error:''};
+        const pct = Math.max(0, Math.min(100, Number(us.progress) || 0));
+        let text='Pobierz i zainstaluj najnowszą wersję aplikacji TYPHON', action='check-update', label='Sprawdź aktualizacje', icon='search', extra='';
+        if(us.status==='checking'){text='Szukanie aktualizacji…';icon='search';extra='<span class="update-spinner" aria-hidden="true"></span>';}
+        else if(us.status==='none')text='Na razie nie ma dostępnej żadnej nowej wersji oprogramowania.';
+        else if(us.status==='available'){text=`Jest dostępna nowa wersja oprogramowania: <strong>v${esc(us.version||'')}</strong>`;action='start-update';label='Pobierz';icon='download';}
+        else if(us.status==='downloading'||us.status==='installing'){
+          text=us.status==='installing'?'Instalowanie aktualizacji…':'Pobieranie aktualizacji…';
+          extra=`<div class="update-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><div class="update-progress-fill" style="width:${pct}%"></div></div><span class="small">${Math.round(pct)}% (${esc(us.detail||'')})</span>`;
+        }
+        else if(us.status==='installed'){text='Aktualizacja zainstalowana.';action='restart-update';label='Uruchom ponownie aplikację';icon='relaunch';}
+        else if(us.status==='error'){text='Nie udało się ukończyć aktualizacji.';action='retry-update';label='Spróbuj ponownie';icon='relaunch';extra=`<span class="small">${esc(us.error||'')}</span>`;}
+        rows=settingGroup(`<div class="setting">${settingText('Aktualizacja TYPHON',text)}${extra}</div>`+
+          (action?`<div class="setting update-action">${button(action,label,{icon,css:'primary'})}</div>`:''),'Aktualizacja');
+        rows+=`<p class="local-note">Aktualna wersja: ${esc(releaseVersion())}</p>`;
+        rows+=settingGroup(`<div class="setting">${settingText('Typhon Decode','Obfuskacja treści wiadomości; nie jest szyfrowaniem end-to-end.')}</div>`,'O TYPHON');
+        break; }
     }
     const intro=settingIntro[ui.setting]||['Ustawienia','Zarządzaj ustawieniami TYPHON.'];
     return `${paneHeader(categories[ui.setting]?.[0]||'Ustawienia',actions)}<div class="pane-scroll scroll"><div class="pane narrow settings-pane">${sectionIntro(...intro)}${rows}</div></div>`;
@@ -4396,7 +4414,7 @@ const RTC={
   async mic(){
     if(!isSecureContext||!navigator.mediaDevices?.getUserMedia)throw Error('Ta przeglądarka nie udostępnia mikrofonu dla pliku lokalnego. Otwórz pobrany TYPHON w aktualnej przeglądarce i zezwól na mikrofon.');
     const id=readDevice('xxxchat_audio_input');
-    try{return await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:db.settings.echoCancellation!==false,noiseSuppression:db.settings.noiseSuppression!==false,autoGainControl:db.settings.autoGainControl!==false,...id&&{deviceId:{exact:id}}}});}
+    try{return await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:db.settings.echoCancellation!==false,noiseSuppression:db.settings.noiseSuppression!==false,autoGainControl:false,...id&&{deviceId:{exact:id}}}});}
     catch(error){
       if(id&&['OverconstrainedError','NotFoundError'].includes(error.name))return navigator.mediaDevices.getUserMedia({video:false,audio:true});
       throw Error(error.name==='NotAllowedError'?'Brak dostępu do mikrofonu. Zezwól w ustawieniach przeglądarki lub otwórz TYPHON w osobnej karcie.':'Nie udało się uruchomić mikrofonu. Sprawdź wybrane urządzenie.');
@@ -4625,9 +4643,9 @@ const RTC={
     }
     if(this.voicePath){
       const channel=state.servers.flatMap(s=>s.channels).find(c=>c.path===this.voicePath);
-      if(!channel||!channel.participants.includes(state.profile.uid)){this.teardown();}
+      if(!channel||!(channel.participants||[]).includes(state.profile.uid)){this.teardown();}
       else{
-        const roster=channel.participants.filter(p=>p!==state.profile.uid);
+        const roster=(channel.participants||[]).filter(p=>p!==state.profile.uid);
         for(const id of this.peers.keys())if(!roster.includes(id))this.closePeer(id);
         for(const id of this.failedPeers)if(!roster.includes(id))this.failedPeers.delete(id);
         for(const id of roster)if(state.profile.uid<id)this.offer(id);
@@ -4658,7 +4676,7 @@ const RTC={
     }else{el.hidden=true;el.dataset.render='';el.replaceChildren();}
     hydrateMedia(el);
   },
-  async routeOutput(audio){audio.volume=db.settings.defaultCallGain??1;const id=readDevice('xxxchat_audio_output');if(audio.setSinkId)await audio.setSinkId(id).catch(()=>audio.setSinkId('').catch(()=>{}));},
+  async routeOutput(audio){audio.volume=1;const id=readDevice('xxxchat_audio_output');if(audio.setSinkId)await audio.setSinkId(id).catch(()=>audio.setSinkId('').catch(()=>{}));},
   async fillDevices(){
     const input=$('#audio-input'),output=$('#audio-output');if(!input||!output)return;
     if(!navigator.mediaDevices?.enumerateDevices){setPickerOptions('audio-input',[['','Domyślny']],'',true);setPickerOptions('audio-output',[['','Domyślne']],'',true);return;}
@@ -4741,13 +4759,33 @@ async function requestNotificationGrant(){
 // Local user preferences and UI features are deliberately kept out of RTDB.
 const localNoticeDefaults=Object.freeze({notifSysEnabled:false,chatSoundEnabled:true,mentionSoundEnabled:true});
 const localNoticeKey=uid=>'reef.local-notifications.v2.'+uid;
+const localSettingsKey=uid=>'reef.settings.cache.'+uid;
+function localSettings(uid){
+  const stored=localJSON(localSettingsKey(uid),{})||{},clean={};
+  for(const k of Object.keys(settingsDefaults))if(Object.hasOwn(stored,k))clean[k]=stored[k];
+  return clean;
+}
+function cacheSettings(patch){
+  if(!db.profile)return null;
+  const key=localSettingsKey(db.profile.uid),before=localJSON(key,{});
+  saveLocal(key,JSON.stringify({...before,...patch}));
+  return before;
+}
+function restoreSettings(before){
+  if(!db.profile||!before)return;
+  saveLocal(localSettingsKey(db.profile.uid),JSON.stringify(before));
+}
 function localNotices(uid,legacy){
   const stored=localJSON(localNoticeKey(uid),null),clean={...localNoticeDefaults};
   for(const k of Object.keys(clean)){const v=(stored||legacy)?.[k];if(typeof v==='boolean')clean[k]=v;}
   if(!stored&&legacy)saveLocal(localNoticeKey(uid),JSON.stringify(clean));
-  return clean;
+  return {...clean,...localSettings(uid)};
 }
-function setLocalNotices(uid,flags){saveLocal(localNoticeKey(uid),JSON.stringify({...localNotices(uid),...flags}));}
+function setLocalNotices(uid,flags){
+  const key=localNoticeKey(uid),stored=localJSON(key,{})||{},clean={...localNoticeDefaults};
+  for(const k of Object.keys(clean))if(typeof stored[k]==='boolean')clean[k]=stored[k];
+  saveLocal(key,JSON.stringify({...clean,...flags}));
+}
 const deviceName=(key,uid=db.profile?.uid)=>uid?key+'.'+uid:key;
 function readDevice(key){return readLocal(deviceName(key),'');}
 function writeDevice(key,value){saveLocal(deviceName(key),value||null);}
@@ -4819,17 +4857,18 @@ async function previousPage(){
  const t=currentThread();if(!t||t.loading)return;
  const prev=olderPages.get(t.path)||{rows:[]};if(prev.loading||prev.done)return;
  const before=threadRows(t)[0]?.id;if(!before)return;
+  const logEl=document.getElementById("chat-log");const anchorBefore=logEl?logEl.querySelector('[data-message="'+CSS.escape(before)+'"]'):null;const offset=anchorBefore?anchorBefore.getBoundingClientRect().top:null;
  const g=generation;prev.loading=true;olderPages.set(t.path,prev);
  try{const r=await api('history?'+new URLSearchParams({path:t.path,before}));if(g!==generation||activePath()!==t.path)return;
   const existing=new Set(prev.rows.map(m=>m.id));for(const m of r.messages){if(!existing.has(m.id))prev.rows.push(wire(m,db.profile.uid));}
   prev.done=r.messages.length<299;await refresh();if(g!==generation||activePath()!==t.path)return;refreshThread();
-  const anchor=$('[data-message="'+CSS.escape(before)+'"]');if(log?.isConnected&&anchor&&Number.isFinite(offset))log.scrollTop+=anchor.getBoundingClientRect().top-offset;
+  const logEl2=document.getElementById("chat-log");const anchorEl=logEl2?.querySelector("[data-message=\""+CSS.escape(before)+"\"]");if(logEl2?.isConnected&&anchorEl&&offset!==null)logEl2.scrollTop+=anchorEl.getBoundingClientRect().top-offset;
   if(!r.messages.length)toast('To najstarsza dostępna wiadomość.');
  }catch(e){if(g===generation)toast(e.message,true);}finally{prev.loading=false;}
 }
 function resetAddons(){olderPages.clear();emojiPanel=null;queuedFeedback.clear();iceCache=null;}
 function linkPreview(body){
- const raw=String(body||'').match(/https?:\/\/[^\s<>]+/i)?.[0];if(!raw)return '';
+ const raw=String(body||'').match(/https?:\/\/[^\s<>]+/i)?.[0]?.replace(/[.,;:!?)]+$/,'');if(!raw)return '';
  const value=safeWebURL(raw);if(!value)return '';
  const u=new URL(value),parts=u.pathname+u.search;return `<a class="link-preview" href="${esc(value)}" target="_blank" rel="noopener noreferrer">${svg('link')}<span><strong>${esc(u.hostname)}</strong><span>${esc(parts.slice(0,94))}</span></span></a>`;
 }
@@ -4881,7 +4920,6 @@ function refreshThread(){
 function syncView(old,thread){
   const view=ui.view;
   updateBell();
-  if(old.settings.defaultCallGain!==db.settings.defaultCallGain)RTC.peers.forEach(p=>{if(p.player)p.player.volume=db.settings.defaultCallGain;});
   const own=p=>[p?.name,p?.photo,p?.status];
   if(JSON.stringify(own(db.profile))!==JSON.stringify(own(old.profile))||old.settings.lastSeenEnabled!==db.settings.lastSeenEnabled)renderRail();
   const visualPeople=(data)=>data.people.map(p=>[p.id,p.name,p.photo,p.status,p.handle]);
@@ -4906,7 +4944,7 @@ function syncView(old,thread){
   if(view==='friends'&&(peopleChanged||old.friends.join()!==db.friends.join()||JSON.stringify(old.invites)!==JSON.stringify(db.invites)||JSON.stringify(old.serverInvites)!==JSON.stringify(db.serverInvites))){
     renderSidebar(true);$('#friend-results').innerHTML=friendList();$('#friend-count').textContent=friendCounter();hydrateMedia();
   }
-  if(view==='notifications'&&(JSON.stringify(old.events)!==JSON.stringify(db.events)||JSON.stringify(old.settings)!==JSON.stringify(db.settings)||ui.statusDigest!==ui.shownDigest)){
+  if(view==='notifications'&&(JSON.stringify(old.events)!==JSON.stringify(db.events)||JSON.stringify(old.invites)!==JSON.stringify(db.invites)||JSON.stringify(old.serverInvites)!==JSON.stringify(db.serverInvites)||JSON.stringify(old.settings)!==JSON.stringify(db.settings)||ui.statusDigest!==ui.shownDigest)){
     renderSidebar(true);const top=$('.pane-scroll')?.scrollTop||0;renderMain();$('.pane-scroll').scrollTop=top;ui.shownDigest=ui.statusDigest;
   }
   if(view==='settings'||view==='profile'){
@@ -5028,7 +5066,7 @@ function announceActivity(old,first){
         const r=bell.getBoundingClientRect();
         const d=document.createElement('div');d.className='ping-drip';
         const preview=(e.detail||e.title||'').slice(0,80);
-        d.innerHTML='<strong>'+e.title.replace(/</g,'&lt;')+'</strong>'+(preview?'<span>'+preview.replace(/</g,'&lt;')+'</span>':'');
+        d.innerHTML='<strong>'+esc(e.title)+'</strong>'+(preview?'<span>'+esc(preview)+'</span>':'');
         d.style.top=(r.bottom+6)+'px';d.style.left=Math.min(r.left,window.innerWidth-220)+'px';
         document.body.appendChild(d);
         const tid=setTimeout(()=>{d.classList.add('drip-out');setTimeout(()=>d.remove(),220);},3200);
@@ -5093,7 +5131,7 @@ let reportLoad=0;
 async function loadReports(spinner=true){
   const n=++reportLoad,g=generation;ui.reportBusy=spinner;ui.reportError='';
   let node=$('#report-rows');if(node&&spinner)node.innerHTML=reportHTML();
-  try{const r=await api('reports');if(n===reportLoad&&g===generation)ui.reportRows=r.reports;}
+  try{const r=await api('reports');if(n===reportLoad&&g===generation)ui.reportRows=Array.isArray(r?.reports)?r.reports:[];}
   catch(e){if(n===reportLoad&&g===generation)ui.reportError=e.message;}
   if(n===reportLoad&&g===generation){ui.reportBusy=false;node=$('#report-rows');if(node)node.innerHTML=reportHTML();}
 }
@@ -5159,6 +5197,30 @@ function updateMatches(jump=true){
 function showFind(){const t=currentThread();if(!t)return;if(ui.threadSearch?.key!==t.key)ui.threadSearch={key:t.key,query:'',index:0};$('#findbar').hidden=false;const i=$('#message-query');i.value=ui.threadSearch.query;updateClear(i);updateMatches(false);i.focus();i.select();}
 function hideFind(){if(!$('#findbar'))return;ui.threadSearch=null;$('#findbar').hidden=true;$$('.message.is-match',workspace).forEach(el=>el.classList.remove('is-match','is-current'));workspace.querySelector('[data-act=thread-search]')?.focus();}
 let fileJob=null;
+async function editProfileImage(file,target){
+  const overlay=document.getElementById('crop-overlay'),canvas=document.getElementById('crop-canvas'),ctx=canvas.getContext('2d'),zoomInput=document.getElementById('crop-zoom');
+  const isBanner=target==='banner',size=isBanner?{w:400,h:225}:{w:320,h:320};
+  canvas.width=size.w;canvas.height=size.h;
+  return new Promise(resolve=>{
+    const img=new Image();
+    img.onload=()=>{
+      let minScale=Math.max(size.w/img.width,size.h/img.height),scale=minScale,x=(size.w-img.width*scale)/2,y=(size.h-img.height*scale)/2,dragging=false,lastX=0,lastY=0;
+      zoomInput.value='1';
+      function draw(){ctx.clearRect(0,0,size.w,size.h);ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.drawImage(img,0,0);ctx.restore();}
+      function setZoom(v){const ns=minScale*Number(v);x=size.w/2-(size.w/2-x)*ns/scale;y=size.h/2-(size.h/2-y)*ns/scale;scale=ns;draw();}
+      zoomInput.oninput=()=>setZoom(zoomInput.value);
+      canvas.onmousedown=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.style.cursor='grabbing';};
+      const move=e=>{if(!dragging)return;x+=e.clientX-lastX;y+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;draw();};
+      const up=()=>{dragging=false;canvas.style.cursor='grab';};
+      window.addEventListener('mousemove',move);window.addEventListener('mouseup',up);
+      document.getElementById('crop-apply').onclick=()=>{const out=document.createElement('canvas');out.width=size.w;out.height=size.h;out.getContext('2d').drawImage(canvas,0,0);out.toBlob(blob=>{cleanup();resolve(blob?new File([blob],file.name.replace(/\\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}):null);},'image/jpeg',0.9);};
+      document.getElementById('crop-cancel').onclick=()=>{cleanup();resolve(null);};
+      function cleanup(){overlay.hidden=true;window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',up);zoomInput.oninput=null;canvas.onmousedown=null;document.getElementById('crop-apply').onclick=null;document.getElementById('crop-cancel').onclick=null;}
+      overlay.hidden=false;draw();
+    };
+    img.src=URL.createObjectURL(file);
+  });
+}
 function pickFile(job){fileJob=job;fileInput.value='';fileInput.accept=job.kind==='thread'?(job.format==='file'?'':'image/png,image/jpeg,image/gif,image/webp'):'image/png,image/jpeg,image/webp';fileInput.click();}
 async function handleFile(file,job){
   if(!file||!job)return;
@@ -5166,10 +5228,16 @@ async function handleFile(file,job){
   try{
     if(job.kind==='thread'){ui.loading[job.path]=true;updateComposer();}
     else if(job.form){job.form.loading=true;showModalContent();}
-    const a=await upload(file,job.kind==='thread'?job.format:'profile');
+    let fileToUpload=file;
+    if(job.kind==='profile'&&['photo','banner'].includes(job.target)){
+      const prepared=await editProfileImage(file,job.target);
+      if(!prepared)return;
+      fileToUpload=prepared;
+    }
+    const a=await upload(fileToUpload,job.kind==='thread'?job.format:'profile');
     if(gen!==generation)return;
     if(job.kind==='thread')ui.attachment[job.path]=a;
-    else if(job.kind==='profile'&&ui.profileEdit===job.draft){ui.profileEdit[job.target]=a.id;}
+    else if(job.kind==='profile'&&ui.profileEdit){ui.profileEdit[job.target]=a.id;}
     else if(ui.modal===job.form){if(job.kind==='group')job.form.photo=a.id;else job.form.data.photo=a.id;}
   }catch(e){toast(e.message||'Nie udało się przesłać pliku.',true);}
   finally{
@@ -5197,10 +5265,19 @@ async function fetchInviteCode(d,force=false){
   catch(error){if(ui.modal===d){d.codeError=error.message;showModalContent();}}
 }
 function askReport(kind,id,path=null,evidence=''){openModal({type:'report',kind,id,path,evidence});}
+async function copyText(value,target=null){
+  const text=String(value??'');
+  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);toast('Skopiowano.');return true;}}
+  catch{}
+  try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(ok){toast('Skopiowano.');return true;}}
+  catch{}
+  toast('Nie udało się skopiować.',true);return false;
+}
 function updateClear(input){const parent=input.parentElement,clear=parent.querySelector('[data-act=clear-query]'),kbd=parent.querySelector('kbd');if(clear)clear.hidden=!input.value;if(kbd)kbd.hidden=!!input.value;}
 function syncProfileEditor(){
   const current=profileDraft(), changed=[];
   for(const k of Object.keys(current)){
+    if((k==='photo'||k==='banner')&&ui.profileEdit[k]!==ui.profileBase[k])continue;
     if(ui.profileEdit[k]!==ui.profileBase[k]||current[k]===ui.profileBase[k])continue;
     ui.profileEdit[k]=current[k];ui.profileBase[k]=current[k];changed.push(k);
   }
@@ -5360,8 +5437,10 @@ const actions={
   'audio-permission':async()=>{try{const stream=await RTC.mic();stream.getTracks().forEach(t=>t.stop());RTC.fillDevices();toast('Odczytano dostępne urządzenia.');}catch(e){toast(e.message,true);}},
   'mic-test-toggle':toggleMicTest,
   'check-firebase-read':async()=>{try{const result=await queryState(activePath());if(!result?.state?.profile)throw new Error('Baza nie zwróciła profilu konta.');toast('Odczyt Firebase działa. Zapis nie był testowany.');}catch(error){toast('Nie udało się odczytać danych Firebase: '+(error.message||'błąd połączenia'),true);}},
-  'check-update':async()=>{if(window.reefCheckUpdate){window.reefUpdateState=Object.assign({},window.reefUpdateState||{},{status:'checking'});window.reefScheduleRender?.();await window.reefCheckUpdate();toast('Sprawdzono aktualizacje.');}else{const url=releaseURL();if(url)window.open(url,'_blank','noopener,noreferrer');else toast('Aktualizacje dostępne tylko w aplikacji desktopowej.',true);}},
-  'start-update':async()=>{if(window.reefStartUpdate){window.reefUpdateState=Object.assign({},window.reefUpdateState||{},{status:'downloading',progress:0});window.reefScheduleRender?.();window.reefStartUpdate();}else toast('Aktualizacje dostępne tylko w aplikacji desktopowej.',true);},
+  'check-update':()=>{if(window.reefCheckUpdate)window.reefCheckUpdate();else{const url=releaseURL();if(url)window.open(url,'_blank','noopener,noreferrer');else toast('Aktualizacje dostępne tylko w aplikacji desktopowej.',true);}},
+  'start-update':()=>{if(window.reefStartUpdate)window.reefStartUpdate();else toast('Aktualizacje dostępne tylko w aplikacji desktopowej.',true);},
+  'restart-update':()=>{if(window.reefRestartApp)window.reefRestartApp();else toast('Uruchom TYPHON ponownie.',true);},
+  'retry-update':()=>{if(window.reefRetryUpdate)window.reefRetryUpdate();else if(window.reefCheckUpdate)window.reefCheckUpdate();},
   'close-dialog':closeModal,confirm:()=>{const fn=ui.modal?.callback;closeModal();fn?.();},
   'remove-member':el=>{const d=ui.modal;if(d?.type==='picker'){d.selected=d.selected.filter(id=>id!==el.dataset.id);updatePicker();hydrateMedia(modal);$('#picker-query')?.focus();}},
   'picker-next':()=>{const d=ui.modal;if(d?.type!=='picker'||!validateSelection(d))return;
@@ -5495,13 +5574,15 @@ document.addEventListener('change',async e=>{
   if(k&&Object.hasOwn(settingsDefaults,k)){
     const original=db.settings[k];let value=i.type==='checkbox'?i.checked:['awayMinutes','defaultCallGain'].includes(k)?Number(i.value):i.value;
     if(k==='audioProfile'){
-      const profiles={speech:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},quiet:{echoCancellation:true,noiseSuppression:false,autoGainControl:false},custom:{}};
-      const result=await change('settings',{settings:{audioProfile:value,...(profiles[value]||{})}});
-      if(!result&&i.isConnected){i.value=original;syncPickerLabel(i);}return;
+      const profiles={speech:{echoCancellation:true,noiseSuppression:true},quiet:{echoCancellation:true,noiseSuppression:false},custom:{}};
+      const patch={audioProfile:value,...(profiles[value]||{})},before=cacheSettings(patch);
+      const result=await change('settings',{settings:patch});
+      if(!result){restoreSettings(before);if(i.isConnected){i.value=original;syncPickerLabel(i);}}return;
     }
-    if(['echoCancellation','noiseSuppression','autoGainControl'].includes(k)){
-      const result=await change('settings',{settings:{[k]:value,audioProfile:'custom'}});
-      if(!result&&i.isConnected)i.checked=original;return;
+    if(['echoCancellation','noiseSuppression'].includes(k)){
+      const patch={[k]:value,audioProfile:'custom'},before=cacheSettings(patch);
+      const result=await change('settings',{settings:patch});
+      if(!result){restoreSettings(before);if(i.isConnected)i.checked=original;}return;
     }
     if(k==='notifSysEnabled'&&value){
       if(!await requestNotificationGrant()){i.checked=original;const label=$('#notification-permission');if(label)label.textContent=notificationPermissionText();toast('Przeglądarka nie zezwoliła na powiadomienia systemowe.',true);return;}
@@ -5510,7 +5591,9 @@ document.addEventListener('change',async e=>{
     const hiddenStatusKey='reef.private.presence.'+db.profile.uid;
     if(k==='lastSeenEnabled'&&value===false)saveLocal(hiddenStatusKey,db.profile.status||'online');
     const rememberedStatus=k==='lastSeenEnabled'&&value===true?readLocal(hiddenStatusKey,'online'):null;
+    const before=cacheSettings({[k]:value});
     const result=await change('settings',{settings:{[k]:value}});
+    if(!result)restoreSettings(before);
     if(result&&k==='saveDrafts')updateDraftPersistence(value);
     if(result&&k==='lastSeenEnabled'&&value===true){
       const status=['online','away','dnd','offline'].includes(rememberedStatus)?rememberedStatus:'online';

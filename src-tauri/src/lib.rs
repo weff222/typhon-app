@@ -2,8 +2,15 @@
 use tauri::Manager;
 #[cfg(target_os = "linux")]
 use webkit2gtk::{WebViewExt, SettingsExt};
+
+#[tauri::command]
+fn reef_restart(app: tauri::AppHandle) {
+    tauri::process::restart(&app.env());
+}
+
 pub fn run() {
     tauri::Builder::default()
+        .invoke_handler(tauri::generate_handler![reef_restart])
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_shell::init())
         .plugin(tauri_plugin_notification::init())
